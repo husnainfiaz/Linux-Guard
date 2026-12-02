@@ -1,0 +1,114 @@
+[
+  {
+    "id": "FS-01",
+    "category": "Permissions",
+    "title": "/etc/passwd",
+    "status": "pass",
+    "evidence": "Mode 0644; owner UID 0",
+    "recommendation": "Keep root ownership and prohibit group/other writes."
+  },
+  {
+    "id": "FS-02",
+    "category": "Permissions",
+    "title": "/etc/shadow",
+    "status": "fail",
+    "evidence": "Mode 0644; owner UID 0",
+    "recommendation": "Restrict access to root and the distribution-approved shadow group."
+  },
+  {
+    "id": "FS-03",
+    "category": "Permissions",
+    "title": "/etc/sudoers",
+    "status": "pass",
+    "evidence": "Mode 0440; owner UID 0",
+    "recommendation": "Keep root ownership and remove group/other write permissions; use visudo for changes."
+  },
+  {
+    "id": "KRN-01",
+    "category": "Kernel",
+    "title": "kernel.randomize_va_space",
+    "status": "pass",
+    "evidence": "2",
+    "recommendation": "Use full ASLR where supported."
+  },
+  {
+    "id": "KRN-02",
+    "category": "Kernel",
+    "title": "kernel.kptr_restrict",
+    "status": "warn",
+    "evidence": "0",
+    "recommendation": "Restrict kernel pointer exposure."
+  },
+  {
+    "id": "KRN-03",
+    "category": "Kernel",
+    "title": "kernel.dmesg_restrict",
+    "status": "pass",
+    "evidence": "1",
+    "recommendation": "Restrict unprivileged kernel log access."
+  },
+  {
+    "id": "NET-02",
+    "category": "Kernel",
+    "title": "net.ipv4.conf.all.accept_redirects",
+    "status": "warn",
+    "evidence": "1",
+    "recommendation": "Review ICMP redirect acceptance for the host role."
+  },
+  {
+    "id": "NET-03",
+    "category": "Kernel",
+    "title": "net.ipv4.conf.all.accept_source_route",
+    "status": "pass",
+    "evidence": "0",
+    "recommendation": "Disable source routing unless specifically required."
+  },
+  {
+    "id": "ACC-01",
+    "category": "Accounts",
+    "title": "UID 0 account count",
+    "status": "pass",
+    "evidence": "1 UID 0 accounts",
+    "recommendation": "Investigate unexpected UID 0 accounts with the system administrator."
+  },
+  {
+    "id": "SSH-01",
+    "category": "SSH",
+    "title": "permitrootlogin",
+    "status": "warn",
+    "evidence": "yes",
+    "recommendation": "Disable direct root SSH login if not required; verify access first."
+  },
+  {
+    "id": "SSH-02",
+    "category": "SSH",
+    "title": "passwordauthentication",
+    "status": "warn",
+    "evidence": "yes",
+    "recommendation": "Prefer key-based authentication after verifying an alternate login method."
+  },
+  {
+    "id": "SSH-03",
+    "category": "SSH",
+    "title": "permitemptypasswords",
+    "status": "pass",
+    "evidence": "no",
+    "recommendation": "Disallow empty SSH passwords."
+  },
+  {
+    "id": "NET-01",
+    "category": "Network",
+    "title": "Host firewall presence",
+    "status": "unknown",
+    "evidence": "Firewall status unavailable.",
+    "recommendation": "Review inbound filtering and required services manually; do not enable a firewall blindly."
+  },
+  {
+    "id": "PKG-01",
+    "category": "Maintenance",
+    "title": "Pending package updates",
+    "status": "warn",
+    "evidence": "8 package updates listed in local APT cache; freshness not verified.",
+    "recommendation": "Refresh package metadata and review security updates separately using your normal maintenance process."
+  }
+]
